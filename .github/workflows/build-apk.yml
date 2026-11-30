@@ -90,7 +90,7 @@ jobs:
         run: |
           exec > >(tee -a "$GITHUB_WORKSPACE/build.log") 2>&1
           npm init -y
-          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/app@8
+          npm install @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/app@8 @capacitor/share@8 @capacitor/filesystem@8
           npx cap add android
           npx cap sync android
           echo "::notice::done: android project created"

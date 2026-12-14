@@ -115,8 +115,15 @@ jobs:
 
       - name: Install ImageMagick
         run: |
-          sudo apt-get update
-          sudo apt-get install -y imagemagick
+          if command -v convert >/dev/null 2>&1; then
+            echo "ImageMagick already installed"
+          else
+            sudo rm -f /etc/apt/sources.list.d/*microsoft* /etc/apt/sources.list.d/*azure* || true
+            sudo apt-get update || true
+            sudo apt-get install -y imagemagick
+          fi
+          convert -version | head -1
+          echo "::notice::done: imagemagick ready"
 
       - name: App icon, version and build settings
         run: |

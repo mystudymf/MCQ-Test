@@ -200,30 +200,30 @@ jobs:
           UN=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           echo "build-tools: $BT"; echo "unsigned: $UN"
           "$BT/zipalign" -p 4 "$UN" aligned.apk
-          "$BT/apksigner" sign --ks mcq.keystore --ks-pass pass:mcqquiz123 --key-pass pass:mcqquiz123 --ks-key-alias mcqquiz --out MCQ-Quiz.apk aligned.apk
-          "$BT/apksigner" verify --print-certs MCQ-Quiz.apk
+          "$BT/apksigner" sign --ks mcq.keystore --ks-pass pass:mcqquiz123 --key-pass pass:mcqquiz123 --ks-key-alias mcqquiz --out My-Study-App.apk aligned.apk
+          "$BT/apksigner" verify --print-certs My-Study-App.apk
           echo "::notice::done: apk signed"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: MCQ-Quiz-apk
-          path: MCQ-Quiz.apk
+          name: My-Study-App-apk
+          path: My-Study-App.apk
 
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ steps.v.outputs.ver }}-${{ github.run_number }}
-          name: MCQ-Quiz ${{ steps.v.outputs.ver }}
-          files: MCQ-Quiz.apk
+          name: "My Study App 9&10 ${{ steps.v.outputs.ver }}"
+          files: My-Study-App.apk
           make_latest: true
           body: |
             **How to install on Android**
-            1. Download **MCQ-Quiz.apk** from the Assets list below.
+            1. Download **My-Study-App.apk** from the Assets list below.
             2. Open the downloaded file. If Android asks, allow installs from your browser or Files app.
             3. Tap **Install**. Android shows "Installing..." for a few seconds, then "App installed". Tap **Open**.
             4. On first start the app shows a setup screen with a progress bar, percentage and time left.
 
             **How to update later**
-            Download the newest MCQ-Quiz.apk the same way and open it. Android shows **Update** (not Install) and keeps all your data. No need to uninstall.
+            Download the newest My-Study-App.apk the same way and open it. Android shows **Update** (not Install) and keeps all your data. No need to uninstall.
 
       - name: Show error details
         if: failure()
